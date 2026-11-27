@@ -1,6 +1,17 @@
 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome
 
+Computer\HKEY_USERS\S-1-5-21-1939802496-817030120-477376076-1001\EUDC\932
+
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.ico --add-data "app.ico;." --name=ThongBao canh_bao.py
+D:\AppPY\PCTimeGuard>python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.png --name=PCGuard main.py
+
+python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.ico --add-data "app.ico;." --add-data "app_logo.png;." --name=PaloFiles palofiles.py
+
+
+
+python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.png --name=FamilyLinkDesktop --add-data "flbdesk/assets:flbdesk/assets" main.py
+
+python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --name=selfhost selfhost.py
 
 ############# Powershell : Liệt kê windows chạy với file exe gì #########################################
 
@@ -29,6 +40,12 @@ python D:\AI_ThongBao_KhongXoa\canh_bao.py --noidung=DRINK --tieude=REMINDER --c
 
 powershell -NoProfile -Command "Set-Content -LiteralPath 'c:\Unikey\lib\Unikey.py' -Encoding UTF8 -Value ''"
 powershell -NoProfile -Command "Set-Content -LiteralPath 'D:\AI_ThongBao_KhongXoa\canh_bao.py' -Encoding UTF8 -Value ''"
+powershell -NoProfile -Command "Set-Content -LiteralPath 'C:\ProgramData\AppDriver\dmlog.sqlite3' -Encoding UTF8 -Value ''"
+
+powershell -NoProfile -Command "Set-Content -LiteralPath 'D:\Zalo Data\message\Database\_production\_lib\laghost\laghost.sqlite3' -Encoding UTF8 -Value ''"
+
+powershell -NoProfile -Command "$p=Join-Path $env:LOCALAPPDATA 'Programs\Zalo'; $d=Get-ChildItem -Path $p -Filter 'Zalo-*' | Where-Object {$_.PSIsContainer -and (Test-Path (Join-Path $_.FullName 'Zalo.exe'))} | Sort-Object Name -Descending | Select-Object -First 1; if($d){Start-Process (Join-Path $d.FullName 'Zalo.exe')}else{Write-Host 'Khong tim thay Zalo.exe'}"
+
 
 Muốn xóa file database và tạo lại database SQLite rỗng hợp lệ
 python -c "import sqlite3; c=sqlite3.connect(r'c:\test\laghost.sqlite3'); c.close()"
@@ -91,3 +108,137 @@ Format-Table -AutoSize
 	>>>>>>>>>>>>	powershell -NoProfile -Command "Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and -not [string]::IsNullOrWhiteSpace($_.MainWindowTitle) -and $_.ProcessName -notin @('cmd','powershell','pwsh','WindowsTerminal','OpenConsole','conhost') } | Select-Object Id, ProcessName, MainWindowTitle, Path | Format-Table -AutoSize"
 
 	>>>>>>>>>>>>	powershell -NoProfile -Command "Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and -not [string]::IsNullOrWhiteSpace($_.MainWindowTitle) -and $_.ProcessName -notin @('cmd','powershell','pwsh','WindowsTerminal','OpenConsole','conhost') } | Select-Object Id, ProcessName, @{Name='MainWindowTitle';Expression={ if ($_.MainWindowTitle.Length -gt 30) { $_.MainWindowTitle.Substring(0,30) } else { $_.MainWindowTitle } }}, Path | Format-Table -AutoSize"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cách 2: Sử dụng Registry Editor (HKEY)
+
+Cách này phù hợp cho Windows Home (không có GPO) hoặc khi bạn muốn can thiệp nhanh qua Registry.
+Bạn sẽ sử dụng tính năng DisallowRun của Windows để chặn ứng dụng chạy theo tên.
+1. Nhấn Windows + R, gõ regedit và nhấn Enter.
+2. Điều hướng đến khóa sau (bạn có thể copy và dán trực tiếp vào thanh địa chỉ phía trên):text
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer
+Hãy thận trọng khi sử dụng mã.
+3. Nhấp chuột phải vào thư mục Explorer > Chọn New > Chọn Key. Đặt tên cho Key mới này là DisallowRun.
+4. Bấm vào thư mục DisallowRun vừa tạo. Ở khung bên phải, nhấp chuột phải vào vùng trống > Chọn New > Chọn String Value (Giá trị chuỗi).
+5. Đặt tên cho chuỗi này là số 1.
+6. Nhấp đúp vào chuỗi 1 vừa tạo, tại ô Value data, nhập vào: chrome_proxy.exe rồi nhấn OK.
+7. (Tùy chọn) Quay lại thư mục Explorer ở cột bên trái. Nhấp chuột phải vào vùng trống bên phải > Chọn New > Chọn DWORD (32-bit) Value. Đặt tên là DisallowRun, nhấp đúp vào nó và đổi giá trị từ 0 thành 1.
+8. Khởi động lại máy tính hoặc khởi động lại tiến trình explorer.exe để thay đổi có hiệu lực.
+Lưu ý: Nếu bạn muốn chặn cho tất cả người dùng trên máy tính (chứ không riêng tài khoản hiện tại), hãy thực hiện tương tự tại đường dẫn HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer.
+
+  "follow_windows": {
+	.....................................
+  },
+  "quanly_HKEY": {
+    "active": true,
+    "HKEY_lists": [
+      {
+        "active": true,
+        "registry_path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "values": [
+          {
+            "name": "DisallowRun",
+            "type": "REG_DWORD",
+            "value": 1
+          }
+        ],
+        "subkeys": [
+          {
+            "name": "DisallowRun",
+            "values": [
+              {
+                "name": "1",
+                "type": "REG_SZ",
+                "value": "chrome_proxy.exe"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+
+
+
+
+Khóa file (cấm đọc, ghi, xóa, thực thi)
+powershell -NoProfile -Command "$f='C:\Program Files\Google\Chrome\Application\chrome_proxy.exe'; $a=Get-Acl -LiteralPath $f; $sid=New-Object System.Security.Principal.SecurityIdentifier('S-1-1-0'); $r=New-Object System.Security.AccessControl.FileSystemAccessRule($sid,'FullControl','Deny'); $a.AddAccessRule($r); Set-Acl -LiteralPath $f -AclObject $a"
+
+Mổ Khoá :
+powershell -NoProfile -Command "$f='C:\Program Files\Google\Chrome\Application\chrome_proxy.exe'; takeown /f $f | Out-Null; icacls $f /grant '*S-1-5-32-544:(F)' | Out-Null; icacls $f /remove:d '*S-1-1-0' | Out-Null; icacls $f"
+
+Kiểm tra
+powershell -NoProfile -Command "(Get-Acl -LiteralPath 'C:\Program Files\Google\Chrome\Application\chrome_proxy.exe').Access | Format-Table IdentityReference, AccessControlType, FileSystemRights -AutoSize"
+
+Xoá file Sqlite3 / Sau đó tạo lại .
+powershell -NoProfile -Command "$p='D:\Zalo Data\message\Database\_production\_lib\laghost\laghost.sqlite3'; Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; & 'C:\Users\ADMIN\AppData\Local\Medal\current\resources\app.asar.unpacked\lib\sqlite3.exe' $p 'VACUUM;'"
+
+Chạy EXE với quyền Administrator:
+powershell -NoProfile -Command "Start-Process -FilePath 'D:\Zalo Data\message\Database\_production\_lib\laghost.exe' -Verb RunAs"
+
+Chạy EXE ẩn cửa sổ:
+powershell -NoProfile -Command "Start-Process -FilePath 'D:\Tools\***********app.exe' -WindowStyle Hidden"
+
+taskkill /f /im 1thongbao.exe
+taskkill /f /im 1pcguard.exe
+
+
+
+
+
+
+
+
+
+
+
+HƯỚNG DẪN QUẢN LÝ TASK SCHEDULER BẰNG CMD (WINDOWS)
+====================================================
+
+1. KIỂM TRA DANH SÁCH TÁC VỤ (SCHEDULE)
+--------------------------------------
+- Xem toàn bộ tác vụ:
+  schtasks /query
+           
+- Xem chi tiết đầy đủ từng tác vụ (dạng danh sách):
+  schtasks /query /fo LIST /v
+
+- Lọc danh sách các tác vụ đang ở trạng thái Ready hoặc Running:
+  schtasks /query /fo TABLE | findstr /i "Ready Running"
+
+- Kiểm tra giờ cho phép đăng nhập của một tài khoản người dùng:
+  net user <Tên_Tài_Khoản>
+
+
+2. TẮT / VÔ HIỆU HÓA TÁC VỤ (DISABLE)
+-------------------------------------
+Lưu ý: Phải mở CMD bằng quyền Administrator (Run as administrator).
+
+- Cú pháp chung:
+  schtasks /change /tn "Tên_Tác_Vụ" /disable
+
+- Ví dụ tác vụ nằm ở thư mục gốc:
+  schtasks /change /tn "MyCustomTask" /disable
+
+- Ví dụ tác vụ nằm trong thư mục con (ghi rõ đường dẫn):
+  schtasks /change /tn "\Microsoft\Windows\Defrag\ScheduledDefrag" /disable
+
+
+3. BẬT LẠI TÁC VỤ KHI CẦN (ENABLE)
+----------------------------------
+- Cú pháp:
+  schtasks /change /tn "Tên_Tác_Vụ" /enable
