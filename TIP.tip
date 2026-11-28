@@ -7,7 +7,7 @@ D:\AppPY\PCTimeGuard>python -m PyInstaller --clean --noconfirm --windowed --onef
 
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.ico --add-data "app.ico;." --add-data "app_logo.png;." --name=PaloFiles palofiles.py
 
-
+python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --name MusicPlayerMP3 --icon assets\icon.ico --hidden-import rtmidi --hidden-import PySide6.QtNetwork --hidden-import pynput.keyboard._win32 main.py
 
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.png --name=FamilyLinkDesktop --add-data "flbdesk/assets:flbdesk/assets" main.py
 
