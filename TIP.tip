@@ -1,3 +1,10 @@
+
+cd D:\AppPY\Pikachu
+d:
+python onet_solver.py
+
+
+
 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome
 
 Computer\HKEY_USERS\S-1-5-21-1939802496-817030120-477376076-1001\EUDC\932
@@ -10,7 +17,7 @@ python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --ico
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --name MusicPlayerMP3 --icon assets\icon.ico --hidden-import rtmidi --hidden-import PySide6.QtNetwork --hidden-import pynput.keyboard._win32 main.py
 
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --icon=app.png --name=FamilyLinkDesktop --add-data "flbdesk/assets:flbdesk/assets" main.py
-
+	
 python -m PyInstaller --clean --noconfirm --windowed --onefile --uac-admin --name=selfhost selfhost.py
 
 ############# Powershell : Liệt kê windows chạy với file exe gì #########################################
